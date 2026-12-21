@@ -46,7 +46,11 @@ export default defineConfig(() => ({
           '/privacy',
           {
             contentDir: 'src/content/blog',
-            transform: (file: PrerenderContentFile) => `/blog/${file.attributes['slug']}`,
+            // Skip files without a slug (e.g. .keep) so no /blog/undefined page is generated
+            transform: (file: PrerenderContentFile) => {
+              const slug = file.attributes['slug'];
+              return typeof slug === 'string' && slug !== '' ? `/blog/${slug}` : false;
+            },
           },
         ],
       },
