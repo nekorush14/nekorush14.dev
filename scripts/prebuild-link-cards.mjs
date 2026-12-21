@@ -33,7 +33,6 @@ const cache = new Map();
  */
 async function loadCache() {
   try {
-    await access(CACHE_FILE);
     const data = JSON.parse(await readFile(CACHE_FILE, 'utf-8'));
     for (const [key, value] of Object.entries(data)) {
       cache.set(key, value);
@@ -58,14 +57,15 @@ async function saveCache() {
  * @returns {string}
  */
 function decodeHtmlEntities(str) {
+  // Decode &amp; last so that "&amp;lt;" becomes "&lt;", not "<"
   return str
-    .replace(/&amp;/g, '&')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')
     .replace(/&quot;/g, '"')
     .replace(/&#39;/g, "'")
     .replace(/&#x27;/g, "'")
-    .replace(/&#x2F;/g, '/');
+    .replace(/&#x2F;/g, '/')
+    .replace(/&amp;/g, '&');
 }
 
 /**

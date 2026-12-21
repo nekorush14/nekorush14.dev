@@ -5,6 +5,7 @@ import {
   inject,
   PLATFORM_ID,
   Renderer2,
+  ChangeDetectionStrategy,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
@@ -22,6 +23,7 @@ const CHECK_ICON_PATH = 'm4.5 12.75 6 6 9-13.5';
   selector: 'app-blog-post',
   imports: [RouterLink, MarkdownComponent, AsyncPipe, DatePipe],
   templateUrl: './[slug].page.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './[slug].page.css',
 })
 export default class BlogPostPage {
