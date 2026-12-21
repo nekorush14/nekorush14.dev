@@ -29,6 +29,7 @@ If you discover a security vulnerability in this project, please report it respo
 
 This project follows security best practices including:
 
-- Dependencies are regularly updated via Dependabot
-- CI/CD pipelines include security checks
+- Dependencies are pinned and regularly updated via Renovate
+- GitHub Actions are pinned to commit SHAs
+- CodeQL code scanning runs on every push and pull request to `main`
 - Sensitive data is never committed to the repository
