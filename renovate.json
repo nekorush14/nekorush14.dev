@@ -4,7 +4,8 @@
     "config:recommended",
     ":timezone(Asia/Tokyo)",
     ":semanticCommits",
-    ":semanticCommitTypeAll(chore)"
+    ":semanticCommitTypeAll(chore)",
+    "helpers:pinGitHubActionDigests"
   ],
   "schedule": [
     "before 10am on monday"
