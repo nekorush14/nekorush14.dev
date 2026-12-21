@@ -3,7 +3,7 @@
  * Uses Satori for SVG generation and @resvg/resvg-js for PNG conversion.
  */
 
-import { readdir, readFile, writeFile, mkdir, access } from 'node:fs/promises';
+import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import satori from 'satori';
@@ -62,7 +62,6 @@ async function fetchFont(fontFamily, weight) {
 
   // Check cache first
   try {
-    await access(cachePath);
     const cached = await readFile(cachePath);
     // Verify it's not WOFF2 (starts with "wOF2")
     if (
