@@ -4,6 +4,9 @@ on:
   pull_request:
     types: [closed, unlabeled]
 
+# Deny all by default; each job grants only what it needs
+permissions: {}
+
 jobs:
   cleanup:
     runs-on: ubuntu-slim
